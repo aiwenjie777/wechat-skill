@@ -8,7 +8,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)](https://github.com/freestylefly/wechat-cli)
 
-聊天记录 · 联系人 · 会话 · 收藏 · 统计 · 导出
+聊天记录 · 联系人 · 会话 · 朋友圈 · 收藏 · 统计 · 导出
 
 [English](README.md)
 
@@ -19,7 +19,7 @@
 ## ✨ 功能亮点
 
 - **🚀 开箱即用** — `npm install -g` 一键安装，无需 Python
-- **📦 11 个命令** — sessions、history、search、contacts、members、stats、export、favorites、unread、new-messages、init
+- **📦 12 个命令** — sessions、history、search、contacts、members、moments、stats、export、favorites、unread、new-messages、init
 - **🤖 AI 优先** — 默认 JSON 输出，专为 LLM Agent 工具调用设计
 - **🔒 全程本地** — SQLCipher 即时解密，数据不出本机
 - **📊 丰富统计** — 发言排行、消息类型分布、24 小时活跃图
@@ -284,6 +284,19 @@ wechat-cli favorites --query "计算机网络"    # 搜索收藏
 ```
 
 **类型：** text、image、article、card、video
+
+### `moments` — 已同步的朋友圈
+
+只读取当前账号已在本机 `sns.db` 同步的内容；不联网，也不会取得对方未对你可见或未同步到本机的历史。
+
+```bash
+wechat-cli moments --contact "梁靠谱" --limit 0
+wechat-cli moments --contact wxid_a --contact wxid_b
+wechat-cli moments --contact "梁靠谱" --include-interactions
+wechat-cli moments --contact wxid_xxx --include-media-urls --format text
+```
+
+**选项：** `--contact`（可多次指定；同名联系人会一并匹配）、`--limit`（`0` 为全部已同步记录）、`--include-interactions`（点赞/评论）、`--include-media-urls`、`--format`
 
 ### `unread` — 未读会话
 
